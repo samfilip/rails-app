@@ -6,10 +6,10 @@ class OrdersController < ApplicationController
   STATION_COUNT = 2
 
   def create
-    items = order_params.fetch(:items)
+    items = params[:items]
 
-    if items.nil? || !items.is_a?(Array)
-      render_error "Invalid items parameter"
+    if items.blank? || !items.is_a?(Array)
+      render_error "items must be a non-empty list"
       return
     end
 
@@ -45,13 +45,6 @@ class OrdersController < ApplicationController
 
   def render_error(message)
     render json: { error: message }, status: :bad_request
-  end
-
-  def schedule_prep
-  end
-
-  def order_params
-    params.permit(items: [ :item_id, :qty ])
   end
 
   def determine_prep_schedule(items)
