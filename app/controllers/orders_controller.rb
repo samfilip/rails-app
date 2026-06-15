@@ -1,8 +1,8 @@
 class OrdersController < ApplicationController
   wrap_parameters false
+
   DISCOUNT_RATE = 0.10
   DISCOUNT_THRESHOLD_CENTS = 2000
-
   STATION_COUNT = 2
 
   def create
@@ -17,12 +17,11 @@ class OrdersController < ApplicationController
       qty = item[:qty]
       menu_item = Menu.find(item[:item_id])
 
-      Rails.logger.info("#{menu_item} found")
       unless menu_item.present?
         return render_error("Please pass a valid menu item id")
       end
 
-      unless qty.present? && qty.is_a?(Integer) && qty < 0
+      unless qty.present? && qty.is_a?(Integer) && qty > 0
         return render_error("#{item} quantity not specified")
       end
 
@@ -36,7 +35,7 @@ class OrdersController < ApplicationController
     render json: {
       "subtotal_cents": subtotal,
       "discount_cents": discount,
-      "total_cents": 2067,
+      "total_cents": subtotal - discount,
       "estimated_prep_seconds": schedule[:estimated_prep_seconds],
       "prep_schedule": schedule[:prep_schedule]
     }
