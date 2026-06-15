@@ -141,10 +141,33 @@ Using Rspec, include:
 
 ---
 
-## 📄 README must include
+## 📄 Running
 
-- How to run the service
-- How to run tests
+### Setup
+
+```bash
+bundle install
+```
+
+### Run the service
+
+```bash
+bin/rails s
+```
+
+The service listens on `http://localhost:3000`. Example request:
+
+```bash
+curl -X POST http://localhost:3000/order \
+  -H "Content-Type: application/json" \
+  -d '{"items":[{"item_id":1,"qty":2},{"item_id":2,"qty":1},{"item_id":3,"qty":1}]}'
+```
+
+### Run the tests
+
+```bash
+bundle exec rspec
+```
 
 ---
 
